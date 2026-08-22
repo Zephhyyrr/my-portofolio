@@ -54,17 +54,17 @@
       <v-card :theme="isDarkMode ? 'dark' : 'light'" class="rounded-xl pa-2">
         <v-card-title class="text-h6 font-weight-bold d-flex align-center">
           <v-icon color="info" class="mr-3">mdi-information</v-icon>
-          Pemberitahuan
+          Notice
         </v-card-title>
         <v-card-text class="pt-2 pb-4">
-          Untuk pengalaman yang lebih baik, disarankan membuka website ini melalui aplikasi browser (Chrome, Safari, dll).
+          For a better experience, it is recommended to open this website in a browser app (Chrome, Safari, etc.).
         </v-card-text>
         <v-card-actions>
-          <v-btn variant="text" @click="showBrowserPrompt = false">Tutup</v-btn>
+          <v-btn variant="text" @click="showBrowserPrompt = false">Close</v-btn>
           <v-spacer></v-spacer>
           <v-btn color="primary" variant="flat" class="px-4 rounded-lg" @click="openInBrowser">
             <v-icon class="mr-2">mdi-open-in-new</v-icon>
-            Buka di Browser
+            Open in Browser
           </v-btn>
         </v-card-actions>
       </v-card>
