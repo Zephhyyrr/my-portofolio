@@ -48,11 +48,32 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+
+    <!-- Instagram Browser Prompt Dialog -->
+    <v-dialog v-model="showBrowserPrompt" max-width="400">
+      <v-card :theme="isDarkMode ? 'dark' : 'light'" class="rounded-xl pa-2">
+        <v-card-title class="text-h6 font-weight-bold d-flex align-center">
+          <v-icon color="info" class="mr-3">mdi-information</v-icon>
+          Pemberitahuan
+        </v-card-title>
+        <v-card-text class="pt-2 pb-4">
+          Untuk pengalaman yang lebih baik, disarankan membuka website ini melalui aplikasi browser (Chrome, Safari, dll).
+        </v-card-text>
+        <v-card-actions>
+          <v-btn variant="text" @click="showBrowserPrompt = false">Tutup</v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="primary" variant="flat" class="px-4 rounded-lg" @click="openInBrowser">
+            <v-icon class="mr-2">mdi-open-in-new</v-icon>
+            Buka di Browser
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-app>
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
 import { useWindows } from '@/composables/useWindows';
 import { useTheme as useAppTheme } from '@/composables/useTheme';
 import { useTheme as useVuetifyTheme } from 'vuetify';
@@ -100,6 +121,39 @@ const currentBackground = ref(backgrounds[Math.floor(Math.random() * backgrounds
 
 const handleLoaded = () => {
   isLoading.value = false;
+};
+
+const showBrowserPrompt = ref(false);
+
+onMounted(() => {
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+  if (ua.includes('Instagram')) {
+    showBrowserPrompt.value = true;
+  }
+});
+
+const openInBrowser = () => {
+  // Ambil URL saat ini dan bersihkan parameter pelacakan (tracking) agar URL rapi
+  const urlObj = new URL(window.location.href);
+  urlObj.searchParams.delete('utm_source');
+  urlObj.searchParams.delete('utm_medium');
+  urlObj.searchParams.delete('utm_content');
+  urlObj.searchParams.delete('fbclid');
+  urlObj.searchParams.delete('igshid');
+  const cleanUrl = urlObj.toString();
+
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+  const isAndroid = /android/i.test(ua);
+  
+  if (isAndroid) {
+    // Memaksa buka di Chrome Android menggunakan Intent scheme dengan URL yang sudah bersih
+    const scheme = urlObj.protocol.replace(':', '');
+    const urlWithoutProtocol = cleanUrl.replace(/^https?:\/\//, '');
+    window.location.href = `intent://${urlWithoutProtocol}#Intent;scheme=${scheme};package=com.android.chrome;end;`;
+  } else {
+    // Untuk iOS atau platform lain
+    window.open(cleanUrl, '_blank');
+  }
 };
 
 const getComponentForWindow = (id) => {
