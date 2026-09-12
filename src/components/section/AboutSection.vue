@@ -47,7 +47,7 @@
               class="profile-btn mr-4"
               variant="tonal"
               color="white"
-              href="https://drive.google.com/file/d/110Kedke5GGxKHxwooA-HNS0UTSYc3n_D/view?usp=sharing"
+              href="https://drive.google.com/file/d/1AXDGmHGXUS4P_f7TxnMDkO8cXwvdGuDx/view?usp=sharing"
               target="_blank"
             >
               My Resume
@@ -58,7 +58,7 @@
               class="profile-btn-two"
               variant="tonal"
               color="white"
-              href="https://drive.google.com/file/d/1AXDGmHGXUS4P_f7TxnMDkO8cXwvdGuDx/view?usp=sharing"
+              href="https://drive.google.com/file/d/110Kedke5GGxKHxwooA-HNS0UTSYc3n_D/view?usp=sharing"
               target="_blank"
             >
               My Portfolio
