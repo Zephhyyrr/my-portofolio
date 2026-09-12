@@ -47,7 +47,7 @@
               class="profile-btn mr-4"
               variant="tonal"
               color="white"
-              href="https://drive.google.com/file/d/1BTSg5CrZXfJz--Mf5RlX-kWXkLwVChXV/view?usp=sharing"
+              href="https://drive.google.com/file/d/110Kedke5GGxKHxwooA-HNS0UTSYc3n_D/view?usp=sharing"
               target="_blank"
             >
               My Resume
