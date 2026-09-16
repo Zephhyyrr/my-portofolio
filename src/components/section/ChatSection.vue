@@ -46,24 +46,9 @@
     </div>
 
     <div class="chat-input-area">
-      <v-form @submit.prevent="sendMessage" class="d-flex w-100 align-center">
-        <!-- Input for name if not set -->
-        <v-text-field
-          v-if="!hasNameSet"
-          v-model="userName"
-          placeholder="Enter your name to chat..."
-          variant="solo"
-          density="compact"
-          hide-details
-          class="me-2 name-input"
-          @keyup.enter="confirmName"
-        ></v-text-field>
-        
-        <v-btn v-if="!hasNameSet" icon="mdi-check" color="success" size="small" @click="confirmName"></v-btn>
-
+      <v-form v-if="hasNameSet" @submit.prevent="sendMessage" class="d-flex w-100 align-center">
         <!-- Message input if name is set -->
         <v-text-field
-          v-if="hasNameSet"
           v-model="newMessage"
           placeholder="Type a message..."
           variant="solo"
@@ -74,7 +59,6 @@
         ></v-text-field>
 
         <v-btn 
-          v-if="hasNameSet"
           icon="mdi-send" 
           color="#128C7E" 
           class="send-btn text-white" 
@@ -83,7 +67,55 @@
           elevation="0"
         ></v-btn>
       </v-form>
+      <div v-else class="d-flex w-100 justify-center align-center join-chat-area">
+        <v-btn color="#008069" variant="flat" class="text-white rounded-pill px-6" @click="openNameDialog">
+          Join Chat to Message
+        </v-btn>
+      </div>
     </div>
+
+    <!-- Name Setup Modal -->
+    <v-dialog v-model="showNameDialog" max-width="400" persistent>
+      <v-card class="name-dialog-card rounded-xl">
+        <v-card-title class="dialog-title text-center pt-6 pb-2 font-weight-bold">
+          {{ hasNameSet ? 'Edit Name' : 'Welcome to Global Chat' }}
+        </v-card-title>
+        <v-card-text class="pb-2 text-center text-body-2 text-medium-emphasis">
+          {{ hasNameSet ? 'Update your display name in the chat' : 'Please enter your name to join the conversation' }}
+        </v-card-text>
+        <v-card-text>
+          <v-text-field
+            v-model="tempUserName"
+            label="Your Name"
+            placeholder="e.g. John Doe"
+            variant="outlined"
+            density="comfortable"
+            color="#008069"
+            @keyup.enter="confirmName"
+            autofocus
+            hide-details="auto"
+          ></v-text-field>
+        </v-card-text>
+        <v-card-actions class="px-6 pb-6 pt-0 justify-center">
+          <v-btn 
+            variant="text" 
+            color="grey" 
+            @click="closeNameDialog"
+          >
+            Cancel
+          </v-btn>
+          <v-btn 
+            color="#008069" 
+            variant="flat" 
+            class="text-white px-6 rounded-pill"
+            :disabled="tempUserName.trim().length < 2"
+            @click="confirmName"
+          >
+            {{ hasNameSet ? 'Save Changes' : 'Join Chat' }}
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -135,7 +167,9 @@ const messages = ref([]);
 const messagesContainer = ref(null);
 const newMessage = ref('');
 const userName = ref('');
+const tempUserName = ref('');
 const hasNameSet = ref(false);
+const showNameDialog = ref(false);
 const currentUserId = ref('');
 let unsubscribe = null;
 
@@ -207,6 +241,11 @@ onMounted(() => {
   if (savedName) {
     userName.value = savedName;
     hasNameSet.value = true;
+  } else {
+    // Show modal automatically for new users after a tiny delay
+    setTimeout(() => {
+      openNameDialog();
+    }, 300);
   }
 
   if (db) {
@@ -232,15 +271,26 @@ onUnmounted(() => {
   if (unsubscribe) unsubscribe();
 });
 
+const openNameDialog = () => {
+  tempUserName.value = userName.value || '';
+  showNameDialog.value = true;
+};
+
+const closeNameDialog = () => {
+  showNameDialog.value = false;
+};
+
 const confirmName = () => {
-  if (userName.value.trim().length >= 2) {
+  if (tempUserName.value.trim().length >= 2) {
+    userName.value = tempUserName.value.trim();
     hasNameSet.value = true;
-    localStorage.setItem('chat_username', userName.value.trim());
+    localStorage.setItem('chat_username', userName.value);
+    showNameDialog.value = false;
   }
 };
 
 const editName = () => {
-  hasNameSet.value = false;
+  openNameDialog();
 };
 
 const isOwnMessage = (msg) => {
@@ -459,17 +509,25 @@ const sendMessage = async () => {
   align-items: center;
 }
 
-.name-input :deep(.v-field__input),
 .message-input :deep(.v-field__input) {
   padding-top: 8px;
   padding-bottom: 8px;
   background-color: white !important;
-  border-radius: 8px;
+  border-radius: 20px;
+  padding-left: 16px;
 }
 
-.name-input :deep(.v-field__outline),
 .message-input :deep(.v-field__outline) {
   display: none;
+}
+
+.join-chat-area {
+  padding: 4px 0;
+}
+
+/* Dialog Styles */
+.name-dialog-card {
+  background-color: #ffffff;
 }
 
 .send-btn {
@@ -523,9 +581,12 @@ const sendMessage = async () => {
 :global(body.dark-theme) .chat-input-area {
   background-color: #202c33;
 }
-:global(body.dark-theme) .name-input :deep(.v-field__input),
 :global(body.dark-theme) .message-input :deep(.v-field__input) {
   background-color: #2a3942 !important;
   color: #d1d7db !important;
+}
+:global(body.dark-theme) .name-dialog-card {
+  background-color: #202c33;
+  color: #e9edef;
 }
 </style>
