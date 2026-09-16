@@ -22,20 +22,27 @@
     </div>
 
     <div class="chat-messages" ref="messagesContainer">
-      <div 
-        v-for="msg in messages" 
-        :key="msg.id" 
-        class="message-wrapper"
-        :class="{ 'message-own': isOwnMessage(msg) }"
-      >
-        <div v-if="!isOwnMessage(msg)" class="message-sender">
-          {{ msg.name || 'Anonymous' }}
+      <template v-for="group in groupedMessages" :key="group.dateString">
+        <!-- Date Divider -->
+        <div class="date-divider">
+          <span class="date-badge">{{ group.dateString }}</span>
         </div>
-        <div class="message-bubble" :class="{ 'bubble-own': isOwnMessage(msg), 'bubble-other': !isOwnMessage(msg) }">
-          <span class="message-text">{{ msg.message }}</span>
-          <span class="message-time">{{ formatTime(msg.timestamp || msg.createdAt) }}</span>
+
+        <div 
+          v-for="msg in group.messages" 
+          :key="msg.id" 
+          class="message-wrapper"
+          :class="{ 'message-own': isOwnMessage(msg) }"
+        >
+          <div v-if="!isOwnMessage(msg)" class="message-sender">
+            {{ msg.name || 'Anonymous' }}
+          </div>
+          <div class="message-bubble" :class="{ 'bubble-own': isOwnMessage(msg), 'bubble-other': !isOwnMessage(msg) }">
+            <span class="message-text">{{ msg.message }}</span>
+            <span class="message-time">{{ formatTime(msg.timestamp || msg.createdAt) }}</span>
+          </div>
         </div>
-      </div>
+      </template>
     </div>
 
     <div class="chat-input-area">
@@ -135,6 +142,55 @@ let unsubscribe = null;
 const participantsCount = computed(() => {
   const uniqueNames = new Set(messages.value.map(m => m.name));
   return Math.max(uniqueNames.size, 1);
+});
+
+const groupedMessages = computed(() => {
+  const groups = {};
+  
+  messages.value.forEach(msg => {
+    let dateObj;
+    if (msg.timestamp && msg.timestamp.toDate) {
+      dateObj = msg.timestamp.toDate();
+    } else if (msg.timestamp) {
+      dateObj = new Date(msg.timestamp);
+    } else if (msg.createdAt) {
+      dateObj = new Date(msg.createdAt);
+    } else {
+      dateObj = new Date(); // fallback
+    }
+    
+    // Create a date string to use as a key
+    const dateKey = dateObj.toLocaleDateString(); 
+    
+    // For human readable format (Today, Yesterday, Date)
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    
+    let displayDate = '';
+    if (dateObj.toDateString() === today.toDateString()) {
+      displayDate = 'Today';
+    } else if (dateObj.toDateString() === yesterday.toDateString()) {
+      displayDate = 'Yesterday';
+    } else {
+      displayDate = dateObj.toLocaleDateString(undefined, {
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric'
+      });
+    }
+
+    if (!groups[dateKey]) {
+      groups[dateKey] = {
+        dateString: displayDate,
+        dateValue: dateObj,
+        messages: []
+      };
+    }
+    groups[dateKey].messages.push(msg);
+  });
+  
+  return Object.values(groups).sort((a, b) => a.dateValue - b.dateValue);
 });
 
 onMounted(() => {
@@ -284,6 +340,23 @@ const sendMessage = async () => {
 
 .edit-name-text:hover {
   opacity: 1;
+}
+
+/* Date Divider */
+.date-divider {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 14px 0;
+  width: 100%;
+}
+
+.date-badge {
+  background-color: #ffffff;
+  color: #54656f;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
 }
 
 /* Messages Area */
@@ -441,6 +514,11 @@ const sendMessage = async () => {
 }
 :global(body.dark-theme) .message-sender {
   color: #53bdeb;
+}
+:global(body.dark-theme) .date-badge {
+  background-color: #182229;
+  color: #8696a0;
+  box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.5);
 }
 :global(body.dark-theme) .chat-input-area {
   background-color: #202c33;
