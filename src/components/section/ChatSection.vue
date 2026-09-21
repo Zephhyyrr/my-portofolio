@@ -120,7 +120,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick, computed } from 'vue';
+import { ref, onMounted, onUnmounted, nextTick, computed, watch } from 'vue';
 import { initializeApp } from 'firebase/app';
 import {
   getFirestore,
@@ -241,12 +241,18 @@ onMounted(() => {
   if (savedName) {
     userName.value = savedName;
     hasNameSet.value = true;
-  } else {
-    // Show modal automatically for new users after a tiny delay
+  } else if (props.windowData.isOpen) {
+    // Show modal automatically for new users after a tiny delay if window is open
     setTimeout(() => {
       openNameDialog();
     }, 300);
   }
+
+  watch(() => props.windowData.isOpen, (isOpen) => {
+    if (isOpen && !hasNameSet.value) {
+      openNameDialog();
+    }
+  });
 
   if (db) {
     const q = query(
