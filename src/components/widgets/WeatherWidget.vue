@@ -141,12 +141,14 @@ onMounted(() => {
 
 @media (max-width: 768px) {
   .weather-widget {
-    top: 15px;
-    right: 15px;
+    top: auto;
+    right: auto;
+    bottom: 64px;
+    left: 12px;
     padding: 10px 16px;
     gap: 12px;
     transform: scale(0.85);
-    transform-origin: top right;
+    transform-origin: bottom left;
   }
 }
 </style>

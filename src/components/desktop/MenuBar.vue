@@ -11,6 +11,10 @@
     </div>
     
     <div class="menu-right">
+      <v-icon size="small" class="tray-icon" title="Search (Ctrl+K)" aria-label="Search" @click="openSearch">
+        mdi-magnify
+      </v-icon>
+
       <!-- Music & Volume controls -->
       <div class="volume-container" ref="volumeContainerEl">
         <v-icon size="small" class="tray-icon" @click="showVolumeSlider = !showVolumeSlider">
@@ -57,8 +61,10 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { onClickOutside } from '@vueuse/core';
 import { useMusicState } from '@/composables/useMusicState';
 import StartMenuPopup from './StartMenuPopup.vue';
+import { useSearch } from '@/composables/useSearch';
 
 const { musicState, toggleVisibility } = useMusicState();
+const { openSearch } = useSearch();
 
 const showVolumeSlider = ref(false);
 const showStartMenu = ref(false);

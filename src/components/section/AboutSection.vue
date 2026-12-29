@@ -47,7 +47,7 @@
               class="profile-btn mr-4"
               variant="tonal"
               color="white"
-              href="https://drive.google.com/file/d/1AXDGmHGXUS4P_f7TxnMDkO8cXwvdGuDx/view?usp=sharing"
+              :href="profile.resumeUrl"
               target="_blank"
             >
               My Resume
@@ -58,7 +58,7 @@
               class="profile-btn-two"
               variant="tonal"
               color="white"
-              href="https://drive.google.com/file/d/110Kedke5GGxKHxwooA-HNS0UTSYc3n_D/view?usp=sharing"
+              :href="profile.portfolioUrl"
               target="_blank"
             >
               My Portfolio
@@ -94,6 +94,10 @@
     </v-container>
   </section>
 </template>
+
+<script setup>
+import { profile } from '@/data/profile';
+</script>
 
 <style scoped src="@/assets/styles/styles.css"></style>
 

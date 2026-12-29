@@ -1,7 +1,7 @@
 import { reactive } from 'vue';
 
 export const musicState = reactive({
-  isVisible: true,
+  isVisible: false,
   volume: 50,
   isPlaying: false
 });

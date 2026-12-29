@@ -1,4 +1,5 @@
 import { reactive } from 'vue';
+import { musicState } from './useMusicState';
 
 // Initialize with safe default values for SSR or before window is defined
 const defaultX = typeof window !== 'undefined' ? window.innerWidth / 2 - 400 : 100;
@@ -6,6 +7,7 @@ const defaultY = typeof window !== 'undefined' ? window.innerHeight / 2 - 300 : 
 
 const windowsState = reactive({
   windows: [
+    { id: 'recruiter', title: 'For Recruiters', icon: 'mdi-briefcase', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 100, y: defaultY + 50, width: 800, height: 650 },
     { id: 'about', title: 'About Me', icon: 'mdi-account', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX, y: defaultY, width: 800, height: 600 },
     { 
       id: 'projects', title: 'Projects', icon: 'mdi-folder-multiple-image', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 50, y: defaultY + 50, width: 900, height: 700,
@@ -16,14 +18,29 @@ const windowsState = reactive({
     { id: 'techstack', title: 'Tech Stack', icon: 'mdi-layers', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 150, y: defaultY + 150, width: 800, height: 600 },
     { id: 'linkedin', title: 'LinkedIn', icon: 'mdi-linkedin', isOpen: false, isMinimized: false, isMaximized: false, isFocused: false, zIndex: 10, x: defaultX + 200, y: defaultY + 200, width: 800, height: 600 },
     { id: 'music', title: 'Music', icon: 'mdi-music', isOpen: false, isMinimized: false, isMaximized: false, isFocused: false, zIndex: 10, x: defaultX + 250, y: defaultY + 250, width: 400, height: 500 },
-    { id: 'chat', title: 'Global Chat', icon: 'mdi-chat', isOpen: false, isMinimized: false, isMaximized: false, isFocused: false, zIndex: 10, x: defaultX + 300, y: defaultY + 100, width: 450, height: 650 }
+    { id: 'chat', title: 'Global Chat', icon: 'mdi-chat', isOpen: false, isMinimized: false, isMaximized: false, isFocused: false, zIndex: 10, x: defaultX + 300, y: defaultY + 100, width: 450, height: 650 },
+    { id: 'contact', title: 'Contact', icon: 'mdi-email', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 100, y: defaultY + 50, width: 600, height: 600 },
+    // Has no window of its own: opening it goes straight to the external link
+    { id: 'github', title: 'GitHub', icon: 'mdi-github', externalUrl: 'https://github.com/Zephhyyrr', isOpen: false, isMinimized: false, isMaximized: false, isFocused: false, zIndex: 10, x: defaultX, y: defaultY, width: 800, height: 600 },
+    { id: 'terminal', title: 'Terminal', icon: 'mdi-console', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 100, y: defaultY + 50, width: 700, height: 500 },
+    { id: 'tictactoe', title: 'Game', icon: 'mdi-gamepad-variant', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 100, y: defaultY + 50, width: 450, height: 600 }
   ],
   highestZIndex: 10,
 });
 
 export function useWindows() {
   const openWindow = (id) => {
+    // Music is a floating widget, not a window
+    if (id === 'music') {
+      musicState.isVisible = true;
+      return;
+    }
+
     const win = windowsState.windows.find(w => w.id === id);
+    if (win?.externalUrl) {
+      window.open(win.externalUrl, '_blank', 'noopener');
+      return;
+    }
     if (win) {
       if (!win.isOpen) {
         win.isOpen = true;

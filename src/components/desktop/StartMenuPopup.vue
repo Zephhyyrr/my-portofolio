@@ -89,6 +89,7 @@ const handleSysClick = (action) => {
   bottom: 56px;
   left: 12px;
   width: 380px;
+  max-width: calc(100vw - 24px);
   background-color: rgba(250, 250, 252, 0.85);
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);

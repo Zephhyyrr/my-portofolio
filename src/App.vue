@@ -27,6 +27,8 @@
       </WindowFrame>
     </div>
 
+    <SearchPalette :disabled="isLoading || isLocked || isPoweredOff" />
+
     <!-- System Overlays -->
     <LockScreen v-if="isLocked" />
     <PowerScreen v-if="isPoweredOff" />
@@ -73,7 +75,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useWindows } from '@/composables/useWindows';
 import { useTheme as useAppTheme } from '@/composables/useTheme';
 import { useTheme as useVuetifyTheme } from 'vuetify';
@@ -96,8 +98,13 @@ import CertificateSection from './components/section/CertificateSection.vue';
 import TechStackSection from './components/section/TechStackSection.vue';
 import LinkedInSection from './components/section/LinkedInSection.vue';
 import ChatSection from './components/section/ChatSection.vue';
+import ContactSection from './components/section/ContactSection.vue';
+import RecruiterSection from './components/section/RecruiterSection.vue';
+import TerminalSection from './components/section/TerminalSection.vue';
+import TicTacToeSection from './components/section/TicTacToeSection.vue';
+import SearchPalette from './components/desktop/SearchPalette.vue';
 
-const { windows } = useWindows();
+const { windows, openWindow } = useWindows();
 const { isDarkMode } = useAppTheme();
 const vuetifyTheme = useVuetifyTheme();
 const { isLocked, isShuttingDown, isPoweredOff, confirmShutdown, cancelShutdown } = useSystemState();
@@ -119,9 +126,21 @@ const backgrounds = [
 ];
 const currentBackground = ref(backgrounds[Math.floor(Math.random() * backgrounds.length)]);
 
+// Direct links such as /#recruiter or /#projects open that app
+const openFromHash = () => {
+  const id = window.location.hash.slice(1);
+  const win = windows.find(w => w.id === id);
+  // External links are skipped: browsers block new tabs that no click asked for
+  if (win && !win.externalUrl) openWindow(id);
+};
+
 const handleLoaded = () => {
   isLoading.value = false;
+  openFromHash();
 };
+
+onMounted(() => window.addEventListener('hashchange', openFromHash));
+onBeforeUnmount(() => window.removeEventListener('hashchange', openFromHash));
 
 const showBrowserPrompt = ref(false);
 
@@ -170,6 +189,14 @@ const getComponentForWindow = (id) => {
       return LinkedInSection;
     case 'chat':
       return ChatSection;
+    case 'contact':
+      return ContactSection;
+    case 'recruiter':
+      return RecruiterSection;
+    case 'terminal':
+      return TerminalSection;
+    case 'tictactoe':
+      return TicTacToeSection;
     default:
       return null;
   }

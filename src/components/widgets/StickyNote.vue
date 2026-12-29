@@ -65,7 +65,7 @@
 
 @media (max-width: 768px) {
   .sticky-note {
-    top: 130px;
+    top: 350px;
     right: 15px;
     transform: scale(0.7) rotate(2deg);
     transform-origin: top right;

@@ -44,6 +44,19 @@ html, body {
   flex-wrap: wrap; 
 }
 
+/* Mobile: icons in a 4-column grid so the widgets can sit below them */
+@media (max-width: 768px) {
+  .desktop-icons-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-content: start;
+    gap: 0;
+    width: 100%;
+    padding: 16px 8px;
+  }
+}
+
 /* Override Vuetify global styles if they mess up the layout */
 .v-application {
   background: transparent !important;

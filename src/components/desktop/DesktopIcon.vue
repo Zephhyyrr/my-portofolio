@@ -77,6 +77,21 @@ const handleAction = () => {
 .chat {
   background-color: #25d366;
 }
+.contact {
+  background-color: #16a085;
+}
+.github {
+  background-color: #24292f;
+}
+.recruiter {
+  background: linear-gradient(135deg, #a759cf, #da62a0);
+}
+.terminal {
+  background-color: #111827;
+}
+.tictactoe {
+  background-color: #d63384;
+}
 
 .icon-label {
   color: white;
@@ -87,5 +102,11 @@ const handleAction = () => {
   background-color: rgba(0, 0, 0, 0.4);
   padding: 2px 6px;
   border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .desktop-icon {
+    margin-bottom: 16px;
+  }
 }
 </style>

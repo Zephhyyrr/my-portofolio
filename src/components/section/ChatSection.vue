@@ -130,7 +130,7 @@ import {
   query,
   orderBy,
   serverTimestamp,
-  limit
+  limitToLast
 } from 'firebase/firestore';
 
 const props = defineProps({
@@ -258,7 +258,7 @@ onMounted(() => {
     const q = query(
       collection(db, 'comments'), 
       orderBy('timestamp', 'asc'),
-      limit(100)
+      limitToLast(100)
     );
     
     unsubscribe = onSnapshot(q, (querySnapshot) => {
