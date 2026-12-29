@@ -18,6 +18,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import { shortPlaceName } from '@/utils/placeName';
 
 const loading = ref(true);
 const weatherData = ref({
@@ -76,7 +77,7 @@ const fetchWeather = async (lat, lon) => {
       text: info.text,
       icon: info.icon,
       color: info.color,
-      location: locName
+      location: shortPlaceName(locName)
     };
     loading.value = false;
   } catch (error) {
@@ -149,6 +150,11 @@ onMounted(() => {
     gap: 12px;
     transform: scale(0.85);
     transform-origin: bottom left;
+  }
+
+  /* Long place names wrap onto a second line instead of widening the widget */
+  .location {
+    max-width: 160px;
   }
 }
 </style>

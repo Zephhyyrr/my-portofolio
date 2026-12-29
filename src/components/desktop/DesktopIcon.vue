@@ -35,8 +35,7 @@ const handleAction = () => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 80px;
-  margin-bottom: 24px;
+  width: 100%;
   cursor: pointer;
   transition: transform 0.2s;
 }
@@ -96,17 +95,12 @@ const handleAction = () => {
 .icon-label {
   color: white;
   font-size: 0.75rem;
+  line-height: 1.3;
   font-family: 'Inter', sans-serif;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
   text-align: center;
   background-color: rgba(0, 0, 0, 0.4);
   padding: 2px 6px;
   border-radius: 4px;
-}
-
-@media (max-width: 768px) {
-  .desktop-icon {
-    margin-bottom: 16px;
-  }
 }
 </style>

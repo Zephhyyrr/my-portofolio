@@ -116,7 +116,7 @@ const handleSysClick = (action) => {
 
 .apps-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -152,9 +152,7 @@ const handleSysClick = (action) => {
   font-size: 0.75rem;
   color: #334155;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
   max-width: 100%;
 }
 

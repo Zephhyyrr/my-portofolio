@@ -75,4 +75,11 @@
     transform: rotate(0deg) scale(0.75) translateY(-5px);
   }
 }
+
+/* Short phone screens have no room for both the note and the weather widget */
+@media (max-width: 768px) and (max-height: 660px) {
+  .sticky-note {
+    display: none;
+  }
+}
 </style>
