@@ -23,7 +23,7 @@ const windowsState = reactive({
     // Has no window of its own: opening it goes straight to the external link
     { id: 'github', title: 'GitHub', icon: 'mdi-github', externalUrl: 'https://github.com/Zephhyyrr', isOpen: false, isMinimized: false, isMaximized: false, isFocused: false, zIndex: 10, x: defaultX, y: defaultY, width: 800, height: 600 },
     { id: 'terminal', title: 'Terminal', icon: 'mdi-console', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 100, y: defaultY + 50, width: 700, height: 500 },
-    { id: 'tictactoe', title: 'Game', icon: 'mdi-gamepad-variant', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 100, y: defaultY + 50, width: 450, height: 600 }
+    { id: 'game', title: 'Game', icon: 'mdi-gamepad-variant', isOpen: false, isMinimized: false, isMaximized: true, isFocused: false, zIndex: 10, x: defaultX + 100, y: defaultY + 50, width: 450, height: 600 }
   ],
   highestZIndex: 10,
 });

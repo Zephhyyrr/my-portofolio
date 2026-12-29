@@ -1,6 +1,5 @@
 <template>
   <div class="game">
-    <h1 class="game-title">Tic-Tac-Toe</h1>
     <p class="game-subtitle">You are X. The computer is O: it attacks, blocks, and only sometimes slips up.</p>
 
     <div class="scoreboard">
@@ -26,7 +25,7 @@
       </button>
     </div>
 
-    <v-btn color="primary" variant="flat" class="mt-6" @click="reset">
+    <v-btn color="#a759cf" variant="flat" class="mt-6" @click="reset">
       <v-icon class="mr-2">mdi-restart</v-icon>
       New Game
     </v-btn>
@@ -83,18 +82,14 @@ onBeforeUnmount(() => clearTimeout(timer));
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 32px 16px;
+  width: 100%;
   text-align: center;
 }
 
-.game-title {
-  font-size: 2rem;
-  font-weight: 700;
-}
-
 .game-subtitle {
+  font-size: 0.85rem;
   opacity: 0.7;
-  margin-bottom: 20px;
+  margin: 8px 0 12px;
 }
 
 .scoreboard {

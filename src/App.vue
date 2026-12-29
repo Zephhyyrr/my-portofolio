@@ -101,7 +101,7 @@ import ChatSection from './components/section/ChatSection.vue';
 import ContactSection from './components/section/ContactSection.vue';
 import RecruiterSection from './components/section/RecruiterSection.vue';
 import TerminalSection from './components/section/TerminalSection.vue';
-import TicTacToeSection from './components/section/TicTacToeSection.vue';
+import GameSection from './components/section/GameSection.vue';
 import SearchPalette from './components/desktop/SearchPalette.vue';
 
 const { windows, openWindow } = useWindows();
@@ -195,8 +195,8 @@ const getComponentForWindow = (id) => {
       return RecruiterSection;
     case 'terminal':
       return TerminalSection;
-    case 'tictactoe':
-      return TicTacToeSection;
+    case 'game':
+      return GameSection;
     default:
       return null;
   }

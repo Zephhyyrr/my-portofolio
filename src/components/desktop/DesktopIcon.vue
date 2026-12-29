@@ -88,7 +88,7 @@ const handleAction = () => {
 .terminal {
   background-color: #111827;
 }
-.tictactoe {
+.game {
   background-color: #d63384;
 }
 
